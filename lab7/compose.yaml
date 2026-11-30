@@ -1,0 +1,42 @@
+name: so-lab7
+
+services:
+  web:
+    build: ./web
+    image: so-lab7/web:1.0
+    ports:
+      - "127.0.0.1:8080:80"      # наружу открыт только этот порт
+    depends_on:
+      images: { condition: service_healthy }
+      css: { condition: service_healthy }
+    networks: [cvnet]
+    mem_limit: 64m
+    restart: "no"
+
+  images:
+    build: ./images
+    image: so-lab7/images:1.0
+    networks: [cvnet]
+    mem_limit: 64m
+    restart: "no"
+
+  css:
+    build: ./css
+    image: so-lab7/css:1.0
+    networks: [cvnet]
+    mem_limit: 64m
+    restart: "no"
+
+  timers:                        # задание лабораторной работы 1
+    build: ./timers
+    image: so-lab7/timers:1.0
+    volumes:
+      - timerlogs:/data
+    network_mode: none
+    mem_limit: 128m
+
+networks:
+  cvnet:
+
+volumes:
+  timerlogs:
